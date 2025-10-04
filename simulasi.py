@@ -51,12 +51,27 @@ def run_simulation(matrix, states, initial_count, max_steps):
 def plot_results(results_df):
     plt.style.use('seaborn-v0_8-whitegrid')
     fig, ax = plt.subplots(figsize=(16, 9))
-    for state in results_df.columns:
-        ax.plot(results_df.index, results_df[state], label=state, marker='o', markersize=4, linestyle='-')
+
+    # Membuat daftar warna unik dari colormap tab20
+    num_states = len(results_df.columns)
+    colors = plt.cm.get_cmap('tab20', num_states)
+
+    # Menggunakan enumerate untuk iterasi dengan warna
+    for i, state in enumerate(results_df.columns):
+        ax.plot(results_df.index, results_df[state], 
+                label=state, 
+                color=colors(i), # Menggunakan warna dari colormap 'tab20'
+                marker='o', 
+                markersize=4, 
+                linestyle='-')
+        
     ax.set_title('Simulasi Distribusi Penumpang di Terminal Terpadu', fontsize=18, fontweight='bold')
     ax.set_xlabel('Langkah Waktu (Iterasi)', fontsize=12)
     ax.set_ylabel('Jumlah Penumpang', fontsize=12)
+    ax.set_xticks(results_df.index)
+    
     ax.legend(title='States', bbox_to_anchor=(1.02, 1), loc='upper left')
+    
     plt.grid(True, which='both', linestyle='--', linewidth=0.5)
     plt.tight_layout(rect=[0, 0, 0.88, 1])
     plt.show()
