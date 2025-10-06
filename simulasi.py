@@ -2,8 +2,6 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# --- TAHAP 1 & 2 & 3 (Tidak ada perubahan di sini) ---
-
 # Daftar 12 state
 STATES = [
     'Pintu Masuk', 'Pusat Informasi', 'Loket Kereta', 'Loket Bus', 
@@ -76,7 +74,6 @@ def plot_results(results_df):
     plt.tight_layout(rect=[0, 0, 0.88, 1])
     plt.show()
 
-# --- TAHAP 4: EKSEKUSI UTAMA PROGRAM (DENGAN PENAMBAHAN FUNGSI SIMPAN) ---
 
 if __name__ == "__main__":
     # 1. Jalankan simulasi
@@ -87,9 +84,8 @@ if __name__ == "__main__":
         max_steps=SIMULATION_STEPS
     )
 
-    # PERUBAHAN DI SINI: Simpan hasil ke file Excel
     try:
-        # Kita bulatkan angkanya ke integer agar rapi di Excel
+        # Membulatkan hasil untuk dimasukkan ke Excel
         results_to_save = simulation_results.round(0).astype(int)
         nama_file_excel = "hasil_simulasi_terminal.xlsx"
         results_to_save.to_excel(nama_file_excel)
@@ -97,14 +93,14 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"\n[Error] Gagal menyimpan file Excel: {e}")
 
-    # 2. Tampilkan hasil dalam bentuk tabel di terminal
+    # Menampilkan hasil dalam bentuk tabel di console
     print("=" * 50)
     print("      HASIL SIMULASI DISTRIBUSI PENUMPANG")
     print("=" * 50)
-    print(results_to_save) # Gunakan data yang sudah dibulatkan
+    print(results_to_save) # Menggunakan data yang sudah dibulatkan
     print("\n")
 
-    # 3. Tampilkan prediksi distribusi akhir
+    # Menampilkan prediksi distribusi akhir
     actual_steps = len(simulation_results) - 1
     final_distribution = simulation_results.iloc[-1]
     
@@ -114,7 +110,7 @@ if __name__ == "__main__":
     print(final_distribution.round(2))
     print("\n")
     
-    # 4. Tampilkan visualisasi grafik
+    # Menampilkan visualisasi grafik
     print(">>> Menampilkan grafik hasil simulasi... (Tutup jendela grafik untuk keluar)")
     plot_results(simulation_results)
     print(">>> Program selesai.")
